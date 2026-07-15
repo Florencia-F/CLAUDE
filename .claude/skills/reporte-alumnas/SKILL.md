@@ -21,17 +21,32 @@ reuniones de los últimos 7 días).
 
 ## De dónde salen los datos
 
-La fuente son las **transcripciones de reuniones** que sube la usuaria. Búscalas
-en este orden y usa todas las que correspondan al periodo:
+La fuente son las **transcripciones de reuniones** con clientas/alumnas.
+Búscalas en este orden y usá todas las que correspondan al periodo:
 
-1. **Transcripciones pegadas o adjuntadas en la conversación** (lo más común:
-   la usuaria las sube al proyecto antes de pedir el reporte).
-2. **Carpeta `reuniones/` del repo** — archivos `.txt`, `.md`, `.vtt` o `.pdf`
+1. **Carpeta GRABACIONES de Google Drive** (fuente principal). Estructura:
+   `Drive › AVATAR - REUNIONES ALUMNAS › GRABACIONES`, con **una subcarpeta por
+   clienta** y adentro la grabación + la transcripción `.vtt`.
+   - Folder ID de GRABACIONES: `1Q5EE3a02cv-LNc9hsyt6OAuobWYje_92`.
+   - Listá las subcarpetas con `search_files` (`parentId = '1Q5EE3a02cv-LNc9hsyt6OAuobWYje_92'`).
+   - En cada subcarpeta, buscá el archivo de transcripción (extensión `.vtt` o
+     título con `transcript`). Para leerlo: probá `read_file_content`; si falla
+     por el tipo (`.vtt`), usá `download_file_content`. Si solo hay `.mp4`/`.m4a`
+     y ningún texto, marcala `sin_transcripcion`.
+   - Filtrá por `createdTime`/`modifiedTime` de la subcarpeta según el periodo.
+   - Con muchas subcarpetas, procesalas **en paralelo** (un subagente por
+     clienta) y después consolidá.
+2. **Transcripciones pegadas o adjuntadas en la conversación** (cuando la usuaria
+   te pasa una directamente en el chat).
+3. **Carpeta `reuniones/` del repo** — archivos `.txt`, `.md`, `.vtt` o `.pdf`
    que la usuaria haya dejado ahí.
-3. **Google Drive** (`mcp__Google_Drive__*`) — si la usuaria las guarda ahí.
-   Buscá con `search_files` por `title contains 'transcrip'`, `'reunión'`,
-   `'reunion'` o `'entrevista'`, y leé con `read_file_content`. Filtrá por
-   `modifiedTime`/`createdTime` según el periodo.
+
+> **Nota importante sobre "Proyectos de claude.ai":** si la usuaria dice que
+> subió transcripciones a un *Proyecto de Claude* (sección Proyectos de la app,
+> ej. una carpeta "clientes"), esos archivos **no son accesibles** desde esta
+> sesión (que solo ve el repo de GitHub y las apps conectadas: Drive, Gmail,
+> Windsor). En ese caso, avisale y pedile que las deje en la carpeta GRABACIONES
+> de Drive (o que las pegue en el chat) para poder leerlas.
 
 > Si no encontrás ninguna transcripción para el periodo, **no inventes**:
 > decíselo a la usuaria y pedile que suba las reuniones (o que confirme la
