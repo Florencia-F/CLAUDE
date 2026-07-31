@@ -1,0 +1,6 @@
+# Credenciales y datos de la casilla — nunca se suben al repositorio.
+credenciales.env
+.password-origen
+.mbsyncrc
+*.log
+registro-*
